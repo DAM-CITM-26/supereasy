@@ -33,6 +33,7 @@ export default function App() {
           path="*"
           element={
             <div className="vacio">
+              <h1>🍃</h1>
               <h2>Página no encontrada</h2>
               <Link to="/productos">Volver a Productos</Link>
             </div>

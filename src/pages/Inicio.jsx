@@ -49,7 +49,7 @@ export default function Inicio() {
     return <p>Cargando...</p>
   }
   if(error){
-    return <p>Error: {error}</p>
+    return <p className="error">🛜<br />Sin conexión </p>
   }
 
   return (

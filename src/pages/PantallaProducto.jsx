@@ -42,9 +42,7 @@ export default function PantallaProducto() {
     if (error){
         return <p>Error: {error}</p>
     }
-    if(!producto){
-        return <p>No se ha encontrado el producto</p>
-    }
+    
 
     const supermercadosOrdenados = Object.keys(producto.precios).sort((a,b)=>producto.precios[a]-producto.precios[b])
 

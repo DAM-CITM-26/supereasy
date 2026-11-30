@@ -42,7 +42,7 @@ export default function Buscar() {
       {!cargando && error && (
         <div className="vacio" role="alert">
           <p>No se han podido cargar los productos.</p>
-          <p>{error}</p>
+          
           <button
             className="btn"
             type="button"
@@ -72,6 +72,7 @@ export default function Buscar() {
           productos={resultados}
           vacio="No se han encontrado productos."
         />
+        
       )}
 
     </section>
