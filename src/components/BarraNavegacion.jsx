@@ -1,3 +1,5 @@
+import lupa from '../assets/lupa.svg'
+import carrito from '../assets/carrito.svg'
 
 import { NavLink } from 'react-router-dom'
 
@@ -9,7 +11,7 @@ export default function BarraNavegacion() {
         end
         className={({ isActive }) => isActive ? 'activa' : ''}
       >
-        Productos
+        <img src={carrito} alt="Carrito" />
       </NavLink>
 
       <NavLink
@@ -17,7 +19,7 @@ export default function BarraNavegacion() {
         end
         className={({ isActive }) => isActive ? 'activa' : ''}
       >
-        Buscar
+        <img src={lupa} alt="Buscar" />
       </NavLink>
     </nav>
   )
