@@ -2,6 +2,7 @@ import { useParams } from "react-router-dom"
 import { useEffect, useState } from "react"
 import { pedirProductos } from "../data/api.js"
 import { euros } from "../utils/logica.js"
+import Vacio from "../components/Vacio"
 
 export default function PantallaProducto() {
     const {id} = useParams()
@@ -41,6 +42,9 @@ export default function PantallaProducto() {
     }
     if (error){
         return <p>Error: {error}</p>
+    }
+    if(!producto){
+        return <Vacio icono="🍃" texto="No se ha encontrado el producto" enlace={{to: "/productos", texto: "Volver a Productos"}}/>
     }
     
 
