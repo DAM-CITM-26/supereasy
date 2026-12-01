@@ -28,7 +28,7 @@ export default function Buscar() {
         id="busqueda-productos"
         className="buscador"
         type="search"
-        placeholder="Busca un producto"
+        placeholder="Busca en SuperEasy..."
         value={texto}
         onChange={(evento) => setTexto(evento.target.value)}
       />
@@ -42,13 +42,13 @@ export default function Buscar() {
       {!cargando && error && (
         <div className="vacio" role="alert">
           <p>No se han podido cargar los productos.</p>
-          <p>{error}</p>
+          
           <button
             className="btn"
             type="button"
             onClick={reintentar}
           >
-            Reintentar
+            UPS!!! 🤯 Reintentar
           </button>
         </div>
       )}
@@ -57,7 +57,7 @@ export default function Buscar() {
       {!cargando && !error && texto.trim() === '' && (
         <Vacio
           icono="🔍"
-          texto="Escribe para buscar."
+          texto="Empieza a hacer tu compra"
         />
       )}
 
@@ -72,6 +72,7 @@ export default function Buscar() {
           productos={resultados}
           vacio="No se han encontrado productos."
         />
+        
       )}
 
     </section>

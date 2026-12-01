@@ -8,7 +8,7 @@ import { filtrarProductos, ordenarProductos } from '../utils/logica.js'
 import { pedirProductos } from '../data/api.js'
 import bannerInicio from '../assets/img.svg';
 
-const PRECIOS_MAXIMOS = ['Cualquiera', '1 €','2 €', '5 €']
+const PRECIOS_MAXIMOS = ['Cualquiera', '0.5 €', '1 €','2 €', '5 €']
 
 // Pantalla P1 · Productos (Sprint 1).
 // El estado vive aquí, en el padre común: los controles lo cambian y la lista lo lee.
@@ -49,7 +49,7 @@ export default function Inicio() {
     return <p>Cargando...</p>
   }
   if(error){
-    return <p>Error: {error}</p>
+    return <p className="error">🛜<br />Sin conexión </p>
   }
 
   return (
@@ -76,7 +76,7 @@ export default function Inicio() {
       </div>
 
       <p className="card-meta">{productos.length} productos</p>
-      <ListaProductos productos={productos} vacio="No hay productos con estos filtros." />
+      <ListaProductos productos={productos} vacio="No hay productos." />
     </section>
   )
 }
