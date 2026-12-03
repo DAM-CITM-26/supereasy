@@ -5,6 +5,6 @@
 | TarjetaProducto({ producto })         | components/TarjetaProducto.jsx   | Molécula  |
 | SelectorOrden({ valor })              | components/SelectorOrden.jsx     | Molécula  |
 | Chips({ nombre, opciones, valor })    | components/Chips.jsx             | Molécula  |
+| BarraNavegacion()                     | components/BarraNavegacion.jsx   | Molécula  |
 | ListaProductos({ productos, vacio })  | components/ListaProductos.jsx    | Organismo |
-| Capas()                               | components/Capas.jsx             | Organismo |
 | PantallaProductos({estado})           | components/PantallaProductos.jsx | Pantallas |
