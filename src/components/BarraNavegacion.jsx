@@ -1,5 +1,5 @@
-import lupa from '../assets/lupa.svg'
-import carrito from '../assets/carrito.svg'
+import lupa from '../assets/Lupa.svg'
+import carrito from '../assets/Carrito.svg'
 
 import { NavLink } from 'react-router-dom'
 
