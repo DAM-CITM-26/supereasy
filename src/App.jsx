@@ -2,7 +2,7 @@ import { Routes, Route, Navigate, Link } from 'react-router-dom'
 
 import LayoutPrincipal from './components/LayoutPrincipal.jsx'
 import Inicio from './pages/Inicio.jsx'
-import Buscar from './pages/Buscar.jsx'
+import Busqueda from './pages/Busqueda.jsx'
 import PantallaProducto from './pages/PantallaProducto.jsx'
 
 export default function App() {
@@ -25,7 +25,7 @@ export default function App() {
         {/* Sección Buscar */}
         <Route
           path="buscar"
-          element={<Buscar />}
+          element={<Busqueda />}
         />
 
         {/* Página no encontrada */}

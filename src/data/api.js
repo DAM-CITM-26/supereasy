@@ -26,13 +26,8 @@ export async function pedirProductos() {
 
     registros.push(...datosPagina.items)
   }
-  /*
-  console.log('Páginas consultadas:', datos.pages)
-  console.log('Total de registros recibidos:', registros.length)*/
 
   const productos = adaptarPrecios(registros)
-  /*console.log('Productos agrupados:', productos.length)*/
-  
-  // return: la promesa de pedirLista se cumple con el array de juegos
+
   return productos
 }
