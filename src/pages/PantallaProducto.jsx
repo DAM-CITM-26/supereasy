@@ -1,41 +1,11 @@
 import { useParams } from "react-router-dom"
-import { useEffect, useState } from "react"
-import { pedirProductos } from "../data/api.js"
+import useProducto from "../hooks/useProducto.js"
 import { euros } from "../utils/logica.js"
 import Vacio from "../components/Vacio"
 
 export default function PantallaProducto() {
     const {id} = useParams()
-    const [producto, setProducto]=useState(null)
-    const [cargando, setCargando]=useState(true)
-    const [error, setError]=useState(null)
-    useEffect(() => {
-        let cancelada = false
-        async function cargarProducto(){
-            try{
-                const productos = await pedirProductos()
-                const encontrado = productos.find((p)=>String(p.id)===id)
-                if(!cancelada){
-                    setProducto(encontrado||null)
-                }
-            }
-            catch(error){
-                if(!cancelada){
-                    setError(error.message)
-                }
-            }
-            finally{
-                if(!cancelada){
-                    setCargando(false)
-                }
-            }
-        }cargarProducto()
-
-        return () => {
-          cancelada = true
-        }
-      }, [id]
-    )
+    const {producto, cargando, error, reintentar}=useProducto(id)
 
     if(cargando){
         return <p>Cargando...</p>
