@@ -1,10 +1,9 @@
-import { useState, useEffect } from 'react'
+import {useState} from 'react'
 import Chips from '../components/Chips.jsx'
 import ListaProductos from '../components/ListaProductos.jsx'
 import SelectorOrden from '../components/SelectorOrden.jsx'
-import { SUPERMERCADOS } from '../data/supermercados.js'
 import { filtrarProductos, ordenarProductos } from '../utils/logica.js'
-import { pedirProductos } from '../data/api.js'
+import useProductos from '../hooks/useProductos.js'
 import bannerInicio from '../assets/img.svg';
 
 const PRECIOS_MAXIMOS = ['Cualquiera', '0.5 €', '1 €','2 €', '5 €']
@@ -16,25 +15,7 @@ export default function Inicio() {
   const [supermercado, setSupermercado] = useState('Todos')
   const [maximo, setMaximo] = useState('Cualquiera') // 'Cualquiera' o un número de euros
 
-  const [productosAPI, setProductosAPI]=useState([])
-  const [cargando, setCargando] = useState(true)
-  const [error, setError] = useState(null)
-
-  useEffect(()=>{
-    async function cargarProductos() {
-      try {
-        const datos = await pedirProductos()
-        setProductosAPI(datos)
-      }
-      catch (error){
-        setError(error.message)
-      }
-      finally{
-        setCargando(false)
-      }
-    }
-    cargarProductos()
-  },[])
+  const {productos: productosAPI, cargando, error, reintentar} = useProductos()
 
   const supermercadosAPI = [...new Set(productosAPI.flatMap(producto=>Object.keys(producto.precios)))]
   const filtrados = filtrarProductos(productosAPI, { supermercado, maximo })
