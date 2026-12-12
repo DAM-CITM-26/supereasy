@@ -1,16 +1,16 @@
+
 import { Link } from 'react-router-dom'
+
 import useCesta from '../hooks/useCesta.js'
 import useProductos from '../hooks/useProductos.js'
+
 import SelectorCantidad from '../components/SelectorCantidad.jsx'
 import Vacio from '../components/Vacio.jsx'
 
 import {
   euros,
-  precioMinimo,
-  totalesPorSuper
+  precioMinimo
 } from '../utils/logica.js'
-
-import { SUPERMERCADOS } from '../data/supermercados.js'
 
 export default function Cesta() {
   const {
@@ -85,24 +85,16 @@ export default function Cesta() {
     )
   }
 
-  // Preparar los productos disponibles
-  const cestaDisponible = lineasDisponibles.map((linea) => ({
-    productoId: linea.producto.id,
-    cantidad: linea.cantidad
-  }))
-
-  // Calcular los totales por supermercado
-  const totales = totalesPorSuper(
-    cestaDisponible,
-    productos,
-    SUPERMERCADOS
+  // Calcular el precio total estimado de la cesta
+  const totalCesta = lineasDisponibles.reduce(
+    (total, linea) => {
+      const precio = precioMinimo(linea.producto)
+      return total + precio * linea.cantidad
+    },
+    0
   )
 
-  const nombres = Object.keys(totales).sort(
-    (a, b) => totales[a] - totales[b]
-  )
-
-  const mejor = nombres[0] ?? null
+  const totalRedondeado = Math.round(totalCesta * 100) / 100
 
   return (
     <section className="seccion stack">
@@ -118,8 +110,11 @@ export default function Cesta() {
             <li key={linea.productoId}>
               {producto ? (
                 <>
-                  <div className="stack">
-                    <Link to={`/producto/${producto.id}`}>
+                  <div className="crece stack">
+                    <Link
+                      to={`/producto/${producto.id}`}
+                      className="enlace-fila"
+                    >
                       {producto.nombre}
                     </Link>
 
@@ -141,7 +136,9 @@ export default function Cesta() {
                 </>
               ) : (
                 <>
-                  <span>Producto no disponible</span>
+                  <span className="crece">
+                    Producto no disponible
+                  </span>
 
                   <button
                     className="btn btn-secundario"
@@ -186,54 +183,33 @@ export default function Cesta() {
         />
       </label>
 
-      {/* Comparación de supermercados */}
+      {/* Total de la cesta */}
       <section className="formulario stack">
-        <h3>Comparación de supermercados</h3>
+        <h3>Total de la cesta</h3>
 
-        {mejor !== null ? (
-          <>
-            <p>
-              Lo más barato: <strong>{mejor}</strong>
-              {' · '}
-              {euros(totales[mejor])}
-            </p>
+        <p>
+          Total estimado: <strong>{euros(totalRedondeado)}</strong>
+        </p>
 
-            {presupuesto === null ? (
-              <p>Introduce un presupuesto para comprobar el ahorro.</p>
-            ) : totales[mejor] > presupuesto ? (
-              <p>
-                Te pasas del presupuesto en{' '}
-                {euros(totales[mejor] - presupuesto)}.
-              </p>
-            ) : (
-              <p>Estás dentro del presupuesto.</p>
-            )}
+        <p className="card-meta">
+          Calculado utilizando el precio más bajo disponible de cada producto.
+        </p>
 
-            <table className="tabla">
-              <thead>
-                <tr>
-                  <th>Supermercado</th>
-                  <th>Total</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                {nombres.map((nombre) => (
-                  <tr key={nombre}>
-                    <td>{nombre}</td>
-                    <td>{euros(totales[nombre])}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </>
+        {presupuesto === null ? (
+          <p>Introduce un presupuesto para comprobar tu gasto.</p>
+        ) : totalRedondeado > presupuesto ? (
+          <p role="status">
+            Te pasas del presupuesto en{' '}
+            {euros(totalRedondeado - presupuesto)}.
+          </p>
         ) : (
-          <p>
-            Ningún supermercado tiene todos los productos de tu cesta.
+          <p role="status">
+            Estás dentro del presupuesto.
           </p>
         )}
       </section>
 
+      {/* Vaciar cesta */}
       <button
         className="btn btn-secundario"
         type="button"
