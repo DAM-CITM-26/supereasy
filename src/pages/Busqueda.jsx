@@ -1,4 +1,3 @@
-
 import Vacio from '../components/Vacio.jsx'
 import ListaProductos from '../components/ListaProductos.jsx'
 import useBusquedaProductos from '../hooks/useBusquedaProductos.js'
@@ -11,11 +10,19 @@ export default function Buscar() {
     cargando,
     error,
     busquedaRealizada,
-    reintentar
+    reintentar,
+    datosLocales,
+    cargarDatosLocales
   } = useBusquedaProductos()
 
   return (
     <section className="seccion stack">
+
+      {datosLocales && (
+        <p className="card-meta" role="status">
+          Datos de ejemplo: la API no responde.
+        </p>
+      )}
 
       <label
         className="oculto"
@@ -42,14 +49,24 @@ export default function Buscar() {
       {!cargando && error && (
         <div className="vacio" role="alert">
           <p>No se han podido cargar los productos.</p>
-          
-          <button
-            className="btn"
-            type="button"
-            onClick={reintentar}
-          >
-            UPS!!! 🤯 Reintentar
-          </button>
+
+          <div className="row">
+            <button
+              className="btn"
+              type="button"
+              onClick={reintentar}
+            >
+              UPS!!! 🤯 Reintentar
+            </button>
+
+            <button
+              className="btn btn-secundario"
+              type="button"
+              onClick={cargarDatosLocales}
+            >
+              Cargar datos locales
+            </button>
+          </div>
         </div>
       )}
 
@@ -72,7 +89,6 @@ export default function Buscar() {
           productos={resultados}
           vacio="No se han encontrado productos."
         />
-        
       )}
 
     </section>

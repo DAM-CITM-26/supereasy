@@ -1,0 +1,236 @@
+[
+  {
+    "id": 900001,
+    "nombre": "Leche entera",
+    "categoria": "Lácteos",
+    "cantidad": 1,
+    "unidad": "l",
+    "precios": {
+      "Mercadona": 0.95,
+      "Lidl": 0.89,
+      "Carrefour": 0.99,
+      "Dia": 0.92
+    }
+  },
+  {
+    "id": 900002,
+    "nombre": "Arroz redondo",
+    "categoria": "Despensa",
+    "cantidad": 1,
+    "unidad": "kg",
+    "precios": {
+      "Mercadona": 1.35,
+      "Lidl": 1.29,
+      "Carrefour": 1.45,
+      "Dia": 1.39
+    }
+  },
+  {
+    "id": 900003,
+    "nombre": "Aceite de oliva",
+    "categoria": "Despensa",
+    "cantidad": 1,
+    "unidad": "l",
+    "precios": {
+      "Mercadona": 6.25,
+      "Lidl": 5.99,
+      "Carrefour": 6.49,
+      "Dia": 6.19
+    }
+  },
+  {
+    "id": 900004,
+    "nombre": "Pasta espaguetis",
+    "categoria": "Despensa",
+    "cantidad": 1,
+    "unidad": "kg",
+    "precios": {
+      "Mercadona": 1.20,
+      "Lidl": 1.09,
+      "Carrefour": 1.35,
+      "Dia": 1.15
+    }
+  },
+  {
+    "id": 900005,
+    "nombre": "Huevos tamaño L",
+    "categoria": "Lácteos",
+    "cantidad": 12,
+    "unidad": "unidades",
+    "precios": {
+      "Mercadona": 2.45,
+      "Lidl": 2.29,
+      "Carrefour": 2.59,
+      "Dia": 2.39
+    }
+  },
+  {
+    "id": 900006,
+    "nombre": "Pan de molde",
+    "categoria": "Panadería",
+    "cantidad": 1,
+    "unidad": "paquete",
+    "precios": {
+      "Mercadona": 1.45,
+      "Lidl": 1.29,
+      "Carrefour": 1.55,
+      "Dia": 1.39
+    }
+  },
+  {
+    "id": 900007,
+    "nombre": "Pechuga de pollo",
+    "categoria": "Carnicería",
+    "cantidad": 1,
+    "unidad": "kg",
+    "precios": {
+      "Mercadona": 7.95,
+      "Lidl": 7.49,
+      "Carrefour": 8.25,
+      "Dia": 7.79
+    }
+  },
+  {
+    "id": 900008,
+    "nombre": "Tomate triturado",
+    "categoria": "Conservas",
+    "cantidad": 1,
+    "unidad": "lata",
+    "precios": {
+      "Mercadona": 0.85,
+      "Lidl": 0.79,
+      "Carrefour": 0.95,
+      "Dia": 0.89
+    }
+  },
+  {
+    "id": 900009,
+    "nombre": "Yogur natural",
+    "categoria": "Lácteos",
+    "cantidad":  1,
+    "unidad": "pack",
+    "precios": {
+      "Mercadona": 1.25,
+      "Lidl": 1.19,
+      "Carrefour": 1.39,
+      "Dia": 1.29
+    }
+  },
+  {
+    "id": 900010,
+    "nombre": "Plátanos",
+    "categoria": "Fruta",
+    "cantidad": 1,
+    "unidad": "kg",
+    "precios": {
+      "Mercadona": 1.79,
+      "Lidl": 1.69,
+      "Carrefour": 1.89,
+      "Dia": 1.75
+    }
+  },
+  {
+    "id": 900011,
+    "nombre": "Manzanas",
+    "categoria": "Fruta",
+    "cantidad": 1,
+    "unidad": "kg",
+    "precios": {
+      "Mercadona": 2.10,
+      "Lidl": 1.99,
+      "Carrefour": 2.25,
+      "Dia": 2.05
+    }
+  },
+  {
+    "id": 900012,
+    "nombre": "Patatas",
+    "categoria": "Verdura",
+    "cantidad": 1,
+    "unidad": "kg",
+    "precios": {
+      "Mercadona": 1.50,
+      "Lidl": 1.39,
+      "Carrefour": 1.65,
+      "Dia": 1.45
+    }
+  },
+  {
+    "id": 900013,
+    "nombre": "Agua mineral",
+    "categoria": "Bebidas",
+    "cantidad": 1,
+    "unidad": "pack",
+    "precios": {
+      "Mercadona": 2.10,
+      "Lidl": 1.95,
+      "Carrefour": 2.25,
+      "Dia": 2.05
+    }
+  },
+  {
+    "id": 900014,
+    "nombre": "Café molido",
+    "categoria": "Bebidas",
+    "cantidad": 1,
+    "unidad": "paquete",
+    "precios": {
+      "Mercadona": 3.25,
+      "Lidl": 2.99,
+      "Carrefour": 3.49,
+      "Dia": 3.15
+    }
+  },
+  {
+    "id": 900015,
+    "nombre": "Atún en aceite",
+    "categoria": "Conservas",
+    "cantidad": 1,
+    "unidad": "pack",
+    "precios": {
+      "Mercadona": 3.15,
+      "Lidl": 2.89,
+      "Carrefour": 3.39,
+      "Dia": 3.05
+    }
+  },
+  {
+    "id": 900016,
+    "nombre": "Queso curado",
+    "categoria": "Lácteos",
+    "cantidad": 1,
+    "unidad": "unidad",
+    "precios": {
+      "Mercadona": 3.85,
+      "Lidl": 3.59,
+      "Carrefour": 4.10,
+      "Dia": 3.79
+    }
+  },
+  {
+    "id": 900017,
+    "nombre": "Detergente para ropa",
+    "categoria": "Limpieza",
+    "cantidad": 1,
+    "unidad": "botella",
+    "precios": {
+      "Mercadona": 4.25,
+      "Lidl": 3.99,
+      "Carrefour": 4.49,
+      "Dia": 4.19
+    }
+  },
+  {
+    "id": 900018,
+    "nombre": "Papel higiénico",
+    "categoria": "Higiene",
+    "cantidad": 1,
+    "unidad": "paquete",
+    "precios": {
+      "Mercadona": 3.75,
+      "Lidl": 3.49,
+      "Carrefour": 3.99,
+      "Dia": 3.69
+    }
+  }
+]

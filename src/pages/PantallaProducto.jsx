@@ -7,7 +7,15 @@ import SelectorCantidad from '../components/SelectorCantidad.jsx'
 
 export default function PantallaProducto() {
   const { id } = useParams()
-  const { producto, cargando, error, reintentar } = useProducto(id)
+
+  const {
+    producto,
+    cargando,
+    error,
+    reintentar,
+    datosLocales,
+    cargarDatosLocales
+  } = useProducto(id)
 
   const {
     cesta,
@@ -22,23 +30,46 @@ export default function PantallaProducto() {
     return (
       <div className="seccion stack">
         <p>Error: {error}</p>
-        <button type="button" onClick={reintentar}>
-          Reintentar
-        </button>
+
+        <div className="row">
+          <button
+            className="btn"
+            type="button"
+            onClick={reintentar}
+          >
+            Reintentar
+          </button>
+
+          <button
+            className="btn btn-secundario"
+            type="button"
+            onClick={cargarDatosLocales}
+          >
+            Cargar datos locales
+          </button>
+        </div>
       </div>
     )
   }
 
   if (!producto) {
     return (
-      <Vacio
-        icono="🍃"
-        texto="No se ha encontrado el producto"
-        enlace={{
-          to: '/productos',
-          texto: 'Volver a Productos'
-        }}
-      />
+      <section className="seccion stack">
+        {datosLocales && (
+          <p className="card-meta" role="status">
+            Datos de ejemplo: la API no responde.
+          </p>
+        )}
+
+        <Vacio
+          icono="🍃"
+          texto="No se ha encontrado el producto"
+          enlace={{
+            to: '/productos',
+            texto: 'Volver a Productos'
+          }}
+        />
+      </section>
     )
   }
 
@@ -61,6 +92,13 @@ export default function PantallaProducto() {
 
   return (
     <section className="seccion stack">
+
+      {datosLocales && (
+        <p className="card-meta" role="status">
+          Datos de ejemplo: la API no responde.
+        </p>
+      )}
+
       <article className="stack">
 
         <h2>{producto.nombre}</h2>
