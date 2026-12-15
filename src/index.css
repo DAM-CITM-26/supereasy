@@ -286,4 +286,7 @@ h1, h2, h3 { font-family: var(--fuente-titulos); }
   min-height: 100vh;
   flex-direction: column;
   text-align: center;
+  display: flex;
+  min-height: auto;
+  color: var(--color-peligro);
 }

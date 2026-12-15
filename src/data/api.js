@@ -5,7 +5,7 @@ let productosPromise = null
 async function cargarProductos() {
   // 1.er await: fetch devuelve una promesa. await espera a que
   //    llegue la respuesta: el status y las cabeceras
-  const respuesta = await fetch(DIRECCION)
+  const respuesta = await fetch(DIRECCION, {signal: AbortSignal.timeout(10000)})
   if (!respuesta.ok) {
     // throw: la promesa de pedirLista se rechaza con este error
     throw new Error(`La API respondió ${respuesta.status}`)
@@ -16,7 +16,7 @@ async function cargarProductos() {
   const paginasRestantes=[]
   
   for (let pagina = 2; pagina <= datos.pages; pagina++) {
-    paginasRestantes.push(fetch(`${DIRECCION}&page=${pagina}`))
+    paginasRestantes.push(fetch(`${DIRECCION}&page=${pagina}`,{signal: AbortSignal.timeout(10000)}))
   }
   const respuestas = await Promise.all(paginasRestantes)
   const datosPaginas = await Promise.all(respuestas.map(async (respuesta) => {
