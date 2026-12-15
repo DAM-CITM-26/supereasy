@@ -28,8 +28,24 @@ export default function Inicio() {
   if(cargando){
     return <p>Cargando...</p>
   }
-  if(error){
-    return <p className="error">🛜<br />Sin conexión </p>
+  if (error) {
+    return (
+      <div className="seccion stack">
+        <p className="error">
+          🛜
+          <br />
+          Sin conexión
+        </p>
+
+        <button
+          className="btn"
+          type="button"
+          onClick={reintentar}
+        >
+          Reintentar
+        </button>
+      </div>
+    )
   }
 
   return (
