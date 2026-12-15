@@ -46,24 +46,9 @@ h3 { font-size: 1rem; }
 p { margin: 0; }
 img { max-width: 100%; display: block; }
 
-/* 2. ESQUELETO */
-
-/* Cabecera: se queda arriba al hacer scroll (sticky) */
-.cabecera {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--espacio-3);
-  padding: var(--espacio-4);
-  /* en pantallas anchas, alineada con el contenido (máximo 720 px, centrado) */
-  padding-inline: max(var(--espacio-4), calc((100% - 720px) / 2 + var(--espacio-4)));
-  background: rgb(68, 136, 185);;
-  border-bottom: 1px solid var(--color-borde);
-}
-.cabecera h1 { font-size: 1.4rem; }
+/* 2. ESQUELETO
+   La cabecera y la barra de pestañas tienen su CSS Module
+   (LayoutPrincipal.module.css y BarraNavegacion.module.css). */
 
 /*IMG de banner de inicio*/
 .banner {
@@ -85,38 +70,6 @@ main {
 }
 
 
-/* Barra de pestañas: siempre abajo (fixed) */
-.pestanas {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 10;
-  height: var(--alto-pestanas);
-  display: flex;
-  background: var(--color-superficie);
-  border-top: 1px solid var(--color-borde);
-}
-.pestanas a,
-.pestanas button {
-  flex: 1;
-  border: none;
-  background: rgb(68, 136, 185);
-  font-family: inherit;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.75rem;
-  color: /*var(--color-texto-suave)*/ black;
-  text-decoration: none;
-}
-.pestanas a span,
-.pestanas button span { font-size: 1.3rem; }
-.pestanas a.activa,
-.pestanas button.activa { color: var(--color-primario); font-weight: 600; }
-
 /* 3. PATRONES */
 
 /* Colocar sin pensar: en columna o en fila, con hueco entre elementos */
@@ -124,19 +77,8 @@ main {
 .row { display: flex; align-items: center; gap: var(--espacio-2); flex-wrap: wrap; }
 .seccion { margin-bottom: var(--espacio-5); }
 
-/* Tarjeta */
-.card {
-  background: /*var(--color-superficie)*/ rgba(68, 136, 185, 0.185);
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio);
-  overflow: hidden;
-  color: inherit;
-  text-decoration: none;
-  display: block;
-}
-.card-cuerpo { padding: var(--espacio-3); display: flex; flex-direction: column; gap: var(--espacio-1); }
+/* Texto secundario (lo usan TarjetaProducto y varias pantallas) */
 .card-meta { font-size: 0.85rem; color: var(--color-texto-suave);}
-.card-cuerpo .tag { align-self: flex-start; }
 
 /* Portada de color (cuando no hay imagen) */
 .portada {
@@ -146,13 +88,6 @@ main {
   justify-content: center;
   font-size: 2.2rem;
   color: #FFFFFF;
-}
-
-/* Rejilla de tarjetas: tantas columnas como quepan */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: var(--espacio-3);
 }
 
 /* Carrusel: una fila que se desliza de lado */
@@ -194,17 +129,6 @@ main {
   font-weight: 700;
 }
 
-/* Etiqueta */
-.tag {
-  display: inline-block;
-  padding: 2px 10px;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  background: var(--color-borde);
-  color: var(--color-texto);
-}
-.tag-rapida { background: #DCEFE6; color: #1E5A45; }
 .tag-media { background: #FBEBCF; color: #7A4E0C; }
 .tag-larga { background: #F3DADA; color: #7E2626; }
 .tag-sprint { background: var(--color-texto); color: var(--color-fondo); }
@@ -246,20 +170,6 @@ main {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-/* Chips (filtros de una opción) */
-.chips { display: flex; gap: var(--espacio-2); overflow-x: auto; padding-bottom: var(--espacio-1); }
-.chip {
-  flex: none;
-  border: 1px solid var(--color-borde);
-  background: var(--color-superficie);
-  color: var(--color-texto);
-  border-radius: 999px;
-  padding: 6px 14px;
-  font: inherit;
-  cursor: pointer;
-}
-.chip.activo { background: var(--color-primario); border-color: var(--color-primario); color: var(--color-sobre-primario); }
-
 /* Campos de formulario */
 .field { display: flex; flex-direction: column; gap: var(--espacio-1); font-size: 0.9rem; }
 .field input,
@@ -279,14 +189,8 @@ main {
 .estrellas { color: var(--color-acento); letter-spacing: 2px; }
 .estrellas button { border: none; background: none; font-size: 1.6rem; color: var(--color-acento); cursor: pointer; padding: 0 2px; }
 
-/* Selector de cantidad − / + */
-.cantidad { display: flex; align-items: center; gap: var(--espacio-3); }
-.cantidad button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--color-borde); background: var(--color-superficie); font-size: 1.2rem; cursor: pointer; }
-.cantidad output { min-width: 2ch; text-align: center; font-weight: 700; }
-
 /* Estado vacío */
 .vacio { text-align: center; color: var(--color-texto-suave); padding: var(--espacio-5) var(--espacio-4); }
-.vacio .icono { font-size: 2.5rem; }
 
 /* Fondo oscuro detrás de un panel o una ventana */
 .fondo { position: fixed; inset: 0; z-index: 20; background: rgba(0, 0, 0, 0.4); }
@@ -339,7 +243,6 @@ main {
 .enlace-fila { color: inherit; text-decoration: none; }
 .enlace-btn { text-decoration: none; display: inline-block; }
 .centrado { text-align: center; }
-.cantidad span { min-width: 7ch; }
 
 /* Títulos con la tipografía de títulos del Style Guide */
 h1, h2, h3 { font-family: var(--fuente-titulos); }

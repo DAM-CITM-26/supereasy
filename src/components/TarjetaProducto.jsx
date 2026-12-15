@@ -1,15 +1,15 @@
 import EtiquetaSuper from './EtiquetaSuper.jsx'
 import { euros, precioMinimo, precioPorUnidad, superMasBarato } from '../utils/logica.js'
 import { Link } from 'react-router-dom'
+import estilos from './TarjetaProducto.module.css'
 
 export default function TarjetaProducto({ producto }) {
   return (
-    <Link to={`/producto/${producto.id}`} className="card">
-      <div className="card-cuerpo">
-        <p className="card-meta">{/*producto.categoria*/}</p>
+    <Link to={`/producto/${producto.id}`} className={estilos.card}>
+      <div className={estilos.cuerpo}>
         <h3>{producto.nombre}</h3>
         <p>
-          <b style={{ fontSize: '1.2rem' }}>{euros(precioMinimo(producto))}</b>{' '}
+          <b className={estilos.precio}>{euros(precioMinimo(producto))}</b>{' '}
           <span className="card-meta">
             · {euros(precioPorUnidad(producto))}/{producto.unidad}
           </span>
