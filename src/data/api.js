@@ -21,7 +21,7 @@ async function cargarProductos() {
   const respuestas = await Promise.all(paginasRestantes)
   const datosPaginas = await Promise.all(respuestas.map(async (respuesta) => {
     if (!respuesta.ok) {
-      throw new Error(`Error al consultar la página ${pagina}`)
+      throw new Error(`La API respondió ${respuesta.status}`)
     }
     return respuesta.json()
   }))

@@ -1,6 +1,7 @@
+import { HashRouter } from 'react-router-dom'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
+
 
 import { CestaProvider } from './context/CestaContext.jsx'
 
@@ -9,11 +10,17 @@ import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
-      <CestaProvider>
-        <App />
-      </CestaProvider>
-    </BrowserRouter>
-  </StrictMode>,
+    <HashRouter>
+        <CestaProvider>
+          <App />
+        </CestaProvider>
+      </HashRouter>
+    </StrictMode>
 )
+
+// Registra el service worker (public/sw.js): con él, la app abre sin conexión.
+// Solo en la app publicada (npm run build).
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js')
+}
 
