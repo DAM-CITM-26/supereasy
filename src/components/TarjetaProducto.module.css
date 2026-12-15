@@ -1,0 +1,12 @@
+/* Tarjeta de producto */
+.card {
+  background: rgba(68, 136, 185, 0.185);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  display: block;
+}
+.cuerpo { padding: var(--espacio-3); display: flex; flex-direction: column; gap: var(--espacio-1); }
+.precio { font-size: 1.2rem; }
