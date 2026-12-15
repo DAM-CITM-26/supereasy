@@ -3,7 +3,15 @@ import useProductos from './useProductos.js'
 import { buscarProductos } from '../utils/logica.js'
 
 export default function useBusquedaProductos() {
-  const {productos, cargando, error, reintentar}=useProductos()
+  const {
+    productos,
+    cargando,
+    error,
+    reintentar,
+    datosLocales,
+    cargarDatosLocales
+  } = useProductos()
+
   const [texto, setTexto] = useState('')
   const [resultados, setResultados] = useState([])
   const [busquedaRealizada, setBusquedaRealizada] = useState(false)
@@ -36,6 +44,8 @@ export default function useBusquedaProductos() {
     cargando,
     error,
     busquedaRealizada,
-    reintentar
+    reintentar,
+    datosLocales,
+    cargarDatosLocales
   }
 }

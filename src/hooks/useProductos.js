@@ -1,42 +1,64 @@
 import { useState, useEffect } from 'react'
-import { pedirProductos } from '../data/api.js'
+import {
+  pedirProductos,
+  usarDatosLocales,
+  estaUsandoDatosLocales,
+} from '../data/api.js'
 
 export default function useProductos() {
-    const [productos, setProductos] = useState([])
-    const [cargando, setCargando] = useState(true)
-    const [error, setError] = useState(null)
-    const [intento, setIntento] = useState(0)
+  const [productos, setProductos] = useState([])
+  const [cargando, setCargando] = useState(true)
+  const [error, setError] = useState(null)
+  const [intento, setIntento] = useState(0)
+  const [datosLocales, setDatosLocales] = useState(estaUsandoDatosLocales())
 
-    useEffect(() => {
-        let cancelada = false
-        async function cargar() {
-            setCargando(true)
-            setError(null)
-            try {
-                const datos = await pedirProductos()
+  useEffect(() => {
+    let cancelada = false
 
-                if (!cancelada) {
-                    setProductos(datos)
-                }
-            } catch (error) {
-                if (!cancelada) {
-                    setError(error.message)
-                }
-            } finally {
-                if (!cancelada) {
-                    setCargando(false)
-                }
-            }
+    async function cargar() {
+      setCargando(true)
+      setError(null)
+
+      try {
+        const datos = await pedirProductos()
+
+        if (!cancelada) {
+          setProductos(datos)
+          setDatosLocales(estaUsandoDatosLocales())
         }
-
-        cargar()
-        return () => {
-            cancelada = true
+      } catch (error) {
+        if (!cancelada) {
+          setError(error.message)
         }
-    }, [intento])
-
-    function reintentar() {
-        setIntento(prev => prev + 1)
+      } finally {
+        if (!cancelada) {
+          setCargando(false)
+        }
+      }
     }
-    return { productos, cargando, error, reintentar }
+
+    cargar()
+
+    return () => {
+      cancelada = true
+    }
+  }, [intento])
+
+  function reintentar() {
+    setIntento((prev) => prev + 1)
+  }
+
+  function cargarDatosLocales() {
+    usarDatosLocales()
+    reintentar()
+  }
+
+  return {
+    productos,
+    cargando,
+    error,
+    reintentar,
+    datosLocales,
+    cargarDatosLocales,
+  }
 }

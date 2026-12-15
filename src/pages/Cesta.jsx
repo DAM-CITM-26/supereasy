@@ -1,4 +1,3 @@
-
 import { Link } from 'react-router-dom'
 
 import useCesta from '../hooks/useCesta.js'
@@ -25,7 +24,9 @@ export default function Cesta() {
     productos,
     cargando,
     error,
-    reintentar
+    reintentar,
+    datosLocales,
+    cargarDatosLocales
   } = useProductos()
 
   // Buscar los datos de cada producto de la cesta
@@ -49,6 +50,12 @@ export default function Cesta() {
     return (
       <section className="seccion stack">
         <h2>Mi cesta</h2>
+
+        {datosLocales && (
+          <p className="card-meta" role="status">
+            Datos de ejemplo: la API no responde.
+          </p>
+        )}
 
         <Vacio
           icono="🧺"
@@ -74,13 +81,23 @@ export default function Cesta() {
         <p>No se han podido cargar los productos.</p>
         <p>{error}</p>
 
-        <button
-          className="btn"
-          type="button"
-          onClick={reintentar}
-        >
-          Reintentar
-        </button>
+        <div className="row">
+          <button
+            className="btn"
+            type="button"
+            onClick={reintentar}
+          >
+            Reintentar
+          </button>
+
+          <button
+            className="btn btn-secundario"
+            type="button"
+            onClick={cargarDatosLocales}
+          >
+            Cargar datos locales
+          </button>
+        </div>
       </div>
     )
   }
@@ -100,6 +117,12 @@ export default function Cesta() {
     <section className="seccion stack">
 
       <h2>Mi cesta</h2>
+
+      {datosLocales && (
+        <p className="card-meta" role="status">
+          Datos de ejemplo: la API no responde.
+        </p>
+      )}
 
       {/* Productos seleccionados */}
       <ul className="list">
